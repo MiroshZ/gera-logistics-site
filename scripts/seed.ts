@@ -63,9 +63,9 @@ for (const item of containerPhotoSpecs) {
 }
 
 const terminalSpecs = [
-  { name: 'Складской терминал', slug: 'warehouse', type: 'warehouse', description: 'Складское хранение и обработка грузов.', address: { street: 'ул. Заречная, д. 47, пом. 3', city: '690054, Приморский край, г. Владивосток' }, contactPhone: '8-914-690-07-20', contactEmail: 'truck.gera@mail.ru', photos: mediaRecords.map((media) => ({ image: media.id, caption: media.caption })) },
-  { name: 'Контейнерный терминал', slug: 'container', type: 'container', description: 'Отдельный объект компании, предназначенный только для работы с контейнерами.', photos: containerMediaRecords.map((media) => ({ image: media.id, caption: media.caption })) },
-] satisfies Pick<Terminal, 'name' | 'slug' | 'type' | 'description' | 'photos' | 'address' | 'contactPhone' | 'contactEmail'>[]
+  { name: 'Складской терминал', slug: 'warehouse', type: 'warehouse', description: 'Складское хранение и обработка грузов.', address: { street: 'ул. Заречная, д. 47, пом. 3', city: '690054, Приморский край, г. Владивосток' }, schedule: '09:00–18:00', contactPhone: '8-914-690-07-20', contactEmail: 'truck.gera@mail.ru', photos: mediaRecords.map((media) => ({ image: media.id, caption: media.caption })) },
+  { name: 'Контейнерный терминал', slug: 'container', type: 'container', description: 'Отдельный объект компании, предназначенный только для работы с контейнерами.', address: { street: 'ул. Потёмкина, д. 23', city: 'Приморский край, г. Артём' }, schedule: '09:00–18:00', photos: containerMediaRecords.map((media) => ({ image: media.id, caption: media.caption })) },
+] satisfies Pick<Terminal, 'name' | 'slug' | 'type' | 'description' | 'photos' | 'address' | 'schedule' | 'contactPhone' | 'contactEmail'>[]
 
 for (const terminal of terminalSpecs) {
   const found = await payload.find({ collection: 'terminals', where: { slug: { equals: terminal.slug } }, limit: 1, overrideAccess: true })
@@ -108,9 +108,10 @@ const settingsUpdate: Partial<SiteSetting> = {}
 if (!siteSettings.companyName) settingsUpdate.companyName = 'ГЕРА'
 if (!siteSettings.tagline) settingsUpdate.tagline = 'Терминалы и перевозки для бизнеса'
 if (!siteSettings.warehousePhone) settingsUpdate.warehousePhone = siteSettings.publicPhone || '8-914-690-07-20'
-if (!siteSettings.publicPhone) settingsUpdate.publicPhone = '8-914-690-07-20'
+if (!siteSettings.transportPhone) settingsUpdate.transportPhone = '+7 (914) 654-54-55'
+if (!siteSettings.publicPhone) settingsUpdate.publicPhone = '+7 (914) 654-54-55'
 if (!siteSettings.publicEmail) settingsUpdate.publicEmail = 'truck.gera@mail.ru'
-if (!siteSettings.additionalEmail) settingsUpdate.additionalEmail = '4232708800@mail.ru'
+if (!siteSettings.additionalEmail) settingsUpdate.additionalEmail = 'dis.gera@mail.ru'
 if (Object.keys(companyDetailsToSave).length) settingsUpdate.companyDetails = { ...currentCompanyDetails, ...companyDetailsToSave }
 if (Object.keys(settingsUpdate).length) {
   await payload.updateGlobal({ slug: 'site-settings', locale: 'ru', overrideAccess: true, data: settingsUpdate })
