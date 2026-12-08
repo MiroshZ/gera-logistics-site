@@ -1,0 +1,19 @@
+[Unit]
+Description=Gera logistics website
+Wants=network-online.target
+After=network-online.target postgresql.service
+Requires=postgresql.service
+
+[Service]
+Type=simple
+User=gera
+Group=gera
+WorkingDirectory=/srv/gera-logistics-site
+Environment=NODE_ENV=production
+EnvironmentFile=/srv/gera-logistics-site/.env
+ExecStart=/usr/bin/node /srv/gera-logistics-site/node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3000
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
