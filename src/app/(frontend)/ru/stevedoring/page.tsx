@@ -25,7 +25,7 @@ const workPhotos = [
   { src: '/images/stevedoring/crew-rigging.webp', alt: 'Рабочие готовят подъёмную конструкцию', caption: 'Подготовка подъёмной конструкции', className: '' },
   { src: '/images/stevedoring/lift-teal-machine.webp', alt: 'Подъём специальной техники', caption: 'Подъём специальной техники', className: '' },
   { src: '/images/stevedoring/cargo-hold-equipment.webp', alt: 'Специальная техника и трубная продукция в грузовом отсеке', caption: 'Размещение техники и груза', className: '' },
-  { src: '/images/stevedoring/lift-yellow-machine.webp', alt: 'Подъём крупногабаритной техники', caption: 'Подъём крупногабаритной техники', className: '' },
+  { src: '/images/stevedoring/lift-yellow-machine-refined.webp', alt: 'Подъём крупногабаритной техники', caption: 'Подъём крупногабаритной техники', className: '' },
 ]
 
 function WorkPhoto({ photo, index }: { photo: (typeof workPhotos)[number]; index: number }) {
@@ -53,7 +53,7 @@ export default async function StevedoringPage() {
           <span className="stevedoring-hero__index">04 / НАПРАВЛЕНИЕ</span>
         </div>
         <div className="stevedoring-hero__visual">
-          <Image src="/images/stevedoring/lift-yellow-machine.webp" alt="Подъём крупногабаритной техники во время грузовых работ" fill priority sizes="(max-width: 880px) 100vw, 48vw" />
+          <Image src="/images/stevedoring/lift-yellow-machine-refined.webp" alt="Подъём крупногабаритной техники во время грузовых работ" fill priority quality={90} sizes="(max-width: 880px) 100vw, 53vw" />
           <span className="stevedoring-hero__visual-label">ФОТО / РЕАЛЬНЫЕ РАБОТЫ</span>
           <span className="stevedoring-hero__visual-footer">ООО «ГЕРА» / ГРУЗОВАЯ ОБРАБОТКА</span>
         </div>
