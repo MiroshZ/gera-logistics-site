@@ -43,6 +43,9 @@ const nextConfig: NextConfig = {
       {
         pathname: '/images/container/**',
       },
+      {
+        pathname: '/images/stevedoring/**',
+      },
     ],
   },
   webpack: (webpackConfig) => {

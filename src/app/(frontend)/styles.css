@@ -582,16 +582,10 @@ img { max-width: 100%; }
 .stevedoring-hero h1 { max-width: 700px; margin: 0; font-size: clamp(43px, 5vw, 76px); font-weight: 600; letter-spacing: -.055em; line-height: 1.04; text-wrap: balance; }
 .stevedoring-hero__lead { max-width: 545px; margin: 25px 0 29px; color: #d3d3d3; font-size: clamp(15px, 1.3vw, 18px); line-height: 1.7; }
 .stevedoring-hero__index { margin-top: 65px; color: #a7a7a7; font-size: 9px; font-weight: 800; letter-spacing: .18em; }
-.stevedoring-hero__visual { position: relative; display: grid; align-items: center; min-height: 500px; overflow: hidden; padding: 45px 20px; background: #222; }
-.stevedoring-hero__visual::before { position: absolute; inset: 0; background: linear-gradient(135deg, transparent 48%, rgba(242,106,33,.07) 48.1%, transparent 48.3%), repeating-linear-gradient(90deg, transparent 0 79px, rgba(255,255,255,.035) 80px); content: ''; pointer-events: none; }
-.stevedoring-hero__visual svg { position: relative; width: 100%; max-height: 490px; }
-.port-lines { stroke: #dedede; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.port-structure { stroke: #747474; stroke-width: 2; }
-.port-detail { stroke: #777; stroke-width: 1.5; }
-.port-water { stroke: #6a6a6a; stroke-width: 2; }
-.port-accent { stroke: var(--accent); stroke-width: 4; stroke-linecap: round; }
-.port-node { fill: var(--accent); }
-.stevedoring-hero__visual-label, .stevedoring-hero__visual-footer { position: absolute; z-index: 1; left: 32px; color: #b6b6b6; font-size: 9px; font-weight: 800; letter-spacing: .16em; }
+.stevedoring-hero__visual { position: relative; min-height: 500px; overflow: hidden; background: #222; }
+.stevedoring-hero__visual img { object-fit: cover; object-position: center 53%; }
+.stevedoring-hero__visual::after { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.54), transparent 34%), linear-gradient(180deg, rgba(0,0,0,.3), transparent 26%); content: ''; pointer-events: none; }
+.stevedoring-hero__visual-label, .stevedoring-hero__visual-footer { position: absolute; z-index: 1; left: 32px; color: #fff; font-size: 9px; font-weight: 800; letter-spacing: .16em; }
 .stevedoring-hero__visual-label { top: 31px; }
 .stevedoring-hero__visual-footer { bottom: 30px; }
 .stevedoring-operations { padding-bottom: 90px; }
@@ -600,6 +594,20 @@ img { max-width: 100%; }
 .stevedoring-operations__grid article > span { color: var(--ink-muted); font-size: 9px; font-weight: 800; letter-spacing: .15em; }
 .stevedoring-operations__grid h3 { margin: 54px 0 10px; font-size: clamp(20px, 2vw, 28px); font-weight: 600; letter-spacing: -.04em; line-height: 1.15; }
 .stevedoring-operations__grid p { margin: 0; color: var(--ink-soft); font-size: 12px; line-height: 1.7; }
+.work-gallery { padding-top: 68px; padding-bottom: 90px; border-top: 1px solid var(--line); }
+.work-gallery__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .85fr); gap: 18px; }
+.work-gallery__item { min-width: 0; margin: 0; }
+.work-gallery__item a { position: relative; display: block; height: clamp(250px, 31vw, 450px); overflow: hidden; background: #e8e8e8; }
+.work-gallery__item img { object-fit: cover; transition: transform .45s ease; }
+.work-gallery__item a:hover img { transform: scale(1.025); }
+.work-gallery__item--portrait img { object-position: center 40%; }
+.work-gallery__item figcaption { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0 18px; color: var(--ink-muted); font-size: 10px; font-weight: 700; }
+.work-gallery__item figcaption span:last-child { white-space: nowrap; }
+.work-gallery__more { margin-top: 10px; }
+.work-gallery__more summary { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 18px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); cursor: pointer; font-size: 12px; font-weight: 800; list-style: none; }
+.work-gallery__more summary::-webkit-details-marker { display: none; }
+.work-gallery__more summary span { color: var(--accent); font-size: 23px; font-weight: 400; }
+.work-gallery__grid--more { margin-top: 18px; }
 .stevedoring-assets { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .86fr); gap: clamp(36px, 7vw, 110px); padding: clamp(58px, 7vw, 100px) var(--page-gutter); background: #f1f1f1; }
 .stevedoring-assets__intro h2, .stevedoring-next h2 { max-width: 660px; margin: 0; font-size: clamp(34px, 4vw, 56px); font-weight: 600; letter-spacing: -.052em; line-height: 1.1; }
 .stevedoring-assets__intro > p:last-child { max-width: 620px; margin: 23px 0 0; color: var(--ink-soft); font-size: 14px; line-height: 1.8; }
@@ -614,11 +622,14 @@ img { max-width: 100%; }
 .stevedoring-next .eyebrow { grid-column: 1 / -1; margin-bottom: -2px; }
 .stevedoring-next h2 { max-width: 890px; }
 .stevedoring-next .inline-link { white-space: nowrap; }
-.stevedoring-teaser { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 38px; margin-top: 20px; padding: 34px 40px; border-left: 4px solid var(--accent); background: #1d1d1d; color: var(--white); }
+.stevedoring-teaser { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .65fr); min-height: 280px; margin-top: 20px; border-left: 4px solid var(--accent); background: #1d1d1d; color: var(--white); }
+.stevedoring-teaser__copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 34px 40px; }
+.stevedoring-teaser__photo { position: relative; min-height: 280px; overflow: hidden; }
+.stevedoring-teaser__photo img { object-fit: cover; object-position: 44% center; }
 .stevedoring-teaser h3 { max-width: 700px; margin: 0 0 8px; font-size: clamp(25px, 3vw, 38px); font-weight: 600; letter-spacing: -.045em; line-height: 1.12; }
 .stevedoring-teaser p { max-width: 650px; margin: 0; color: #c9c9c9; font-size: 12px; line-height: 1.7; }
 .stevedoring-teaser .eyebrow { margin-bottom: 14px; }
-.stevedoring-teaser .inline-link { white-space: nowrap; }
+.stevedoring-teaser .inline-link { margin-top: 25px; white-space: nowrap; }
 
 @media (max-width: 1120px) {
   .desktop-nav, .site-header > .header-cta { display: none; }
@@ -638,6 +649,7 @@ img { max-width: 100%; }
   .stevedoring-hero { grid-template-columns: 1fr; margin: 0 20px; }
   .stevedoring-hero__visual { min-height: 310px; max-height: 370px; }
   .stevedoring-assets { grid-template-columns: 1fr; }
+  .work-gallery__grid { gap: 12px; }
 }
 
 @media (max-width: 640px) {
@@ -646,7 +658,7 @@ img { max-width: 100%; }
   .stevedoring-hero h1 { font-size: clamp(38px, 10vw, 57px); }
   .stevedoring-hero__lead { margin: 18px 0 24px; font-size: 14px; }
   .stevedoring-hero__index { margin-top: 38px; }
-  .stevedoring-hero__visual { min-height: 240px; padding: 28px 8px; }
+  .stevedoring-hero__visual { min-height: 290px; }
   .stevedoring-hero__visual-label, .stevedoring-hero__visual-footer { left: 19px; font-size: 8px; }
   .stevedoring-hero__visual-label { top: 17px; }
   .stevedoring-hero__visual-footer { bottom: 17px; }
@@ -654,11 +666,18 @@ img { max-width: 100%; }
   .stevedoring-operations__grid { grid-template-columns: 1fr; gap: 8px; }
   .stevedoring-operations__grid article { min-height: 0; padding: 23px; }
   .stevedoring-operations__grid h3 { margin-top: 22px; font-size: 27px; }
+  .work-gallery { padding-top: 54px; padding-bottom: 58px; }
+  .work-gallery__grid { grid-template-columns: 1fr; gap: 8px; }
+  .work-gallery__item a { height: 260px; }
+  .work-gallery__item--portrait a { height: 410px; background: #222; }
+  .work-gallery__item--portrait img { object-fit: contain; }
   .stevedoring-assets { gap: 24px; margin: 0 calc(var(--page-gutter) * -1); padding: 55px var(--page-gutter); }
   .stevedoring-assets__intro h2, .stevedoring-next h2 { font-size: clamp(32px, 8.5vw, 42px); }
   .stevedoring-assets__intro > p:last-child { margin-top: 15px; font-size: 12px; }
   .stevedoring-next { grid-template-columns: 1fr; gap: 19px; padding: 62px 0; }
-  .stevedoring-teaser { grid-template-columns: 1fr; gap: 18px; padding: 28px 22px; }
+  .stevedoring-teaser { grid-template-columns: 1fr; }
+  .stevedoring-teaser__copy { padding: 28px 22px; }
+  .stevedoring-teaser__photo { min-height: 220px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

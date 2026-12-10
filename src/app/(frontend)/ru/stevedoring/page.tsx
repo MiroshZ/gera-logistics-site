@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import { LeadForm } from '@/components/site/LeadForm'
 import { getPage } from '@/lib/content'
 import { createPageMetadata } from '@/lib/seo'
@@ -17,6 +18,27 @@ const operations = [
   { number: '04', title: 'Контроль выполнения', description: 'Контроль качества, безопасности и сохранности груза.' },
 ]
 
+const workPhotos = [
+  { src: '/images/stevedoring/worksite-cranes.webp', alt: 'Грузоподъёмная техника и рабочая площадка', caption: 'Работа грузоподъёмной техники', className: 'work-gallery__item--wide' },
+  { src: '/images/stevedoring/lift-tracked-machine.webp', alt: 'Подъём гусеничной техники на стропах', caption: 'Подъём гусеничной техники', className: 'work-gallery__item--portrait' },
+  { src: '/images/stevedoring/pipe-cargo.webp', alt: 'Партия крупногабаритных труб', caption: 'Обработка трубной продукции', className: '' },
+  { src: '/images/stevedoring/crew-rigging.webp', alt: 'Рабочие готовят подъёмную конструкцию', caption: 'Подготовка подъёмной конструкции', className: '' },
+  { src: '/images/stevedoring/lift-teal-machine.webp', alt: 'Подъём специальной техники', caption: 'Подъём специальной техники', className: '' },
+  { src: '/images/stevedoring/cargo-hold-equipment.webp', alt: 'Специальная техника и трубная продукция в грузовом отсеке', caption: 'Размещение техники и груза', className: '' },
+  { src: '/images/stevedoring/lift-yellow-machine.webp', alt: 'Подъём крупногабаритной техники', caption: 'Подъём крупногабаритной техники', className: '' },
+]
+
+function WorkPhoto({ photo, index }: { photo: (typeof workPhotos)[number]; index: number }) {
+  return (
+    <figure className={`work-gallery__item ${photo.className}`}>
+      <a href={photo.src} target="_blank" rel="noopener noreferrer" aria-label={`Открыть фотографию: ${photo.caption}`}>
+        <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 640px) 100vw, (max-width: 880px) 50vw, 45vw" />
+      </a>
+      <figcaption><span>{photo.caption}</span><span>{String(index + 1).padStart(2, '0')} / {String(workPhotos.length).padStart(2, '0')}</span></figcaption>
+    </figure>
+  )
+}
+
 export default async function StevedoringPage() {
   const page = await getPage('stevedoring')
 
@@ -30,23 +52,15 @@ export default async function StevedoringPage() {
           <a className="button button--accent" href="#request">Обсудить задачу <span aria-hidden="true">↗</span></a>
           <span className="stevedoring-hero__index">04 / НАПРАВЛЕНИЕ</span>
         </div>
-        <div className="stevedoring-hero__visual" aria-hidden="true">
-          <span className="stevedoring-hero__visual-label">СХЕМА / ГРУЗОВАЯ ОБРАБОТКА</span>
-          <svg viewBox="0 0 640 500" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M0 400H640M0 426H640M68 400V325H230V400M250 400V345H380V400M396 400V320H553V400" className="port-lines" />
-            <path d="M445 398V81H481V398M463 81L276 43L105 91H463M463 81L537 122M288 54V258M276 258H302V275H276V258ZM106 91V105M537 122V399" className="port-lines" />
-            <path d="M445 127H481M445 174H481M445 221H481M445 268H481M445 315H481M445 362H481M445 81L481 127M481 81L445 127M445 174L481 221M481 174L445 221M445 268L481 315M481 268L445 315" className="port-structure" />
-            <path d="M90 339H204M90 355H204M90 371H204M266 359H364M266 374H364M411 335H536M411 351H536M411 367H536" className="port-detail" />
-            <path d="M45 427C97 449 167 449 220 427C277 449 344 449 399 427C463 449 522 449 592 427" className="port-water" />
-            <path d="M275 43L105 91M288 54V258" className="port-accent" />
-            <circle cx="463" cy="81" r="8" className="port-node" />
-          </svg>
-          <span className="stevedoring-hero__visual-footer">ООО «ГЕРА» / РЕГИОНЫ РОССИИ</span>
+        <div className="stevedoring-hero__visual">
+          <Image src="/images/stevedoring/lift-yellow-machine.webp" alt="Подъём крупногабаритной техники во время грузовых работ" fill priority sizes="(max-width: 880px) 100vw, 48vw" />
+          <span className="stevedoring-hero__visual-label">ФОТО / РЕАЛЬНЫЕ РАБОТЫ</span>
+          <span className="stevedoring-hero__visual-footer">ООО «ГЕРА» / ГРУЗОВАЯ ОБРАБОТКА</span>
         </div>
       </section>
 
       <section className="stevedoring-operations section">
-        <div className="section-heading section-heading--split">
+        <div className="section-heading">
           <div><p className="eyebrow"><span className="eyebrow__dot" />НАШИ УСЛУГИ</p><h2>Грузовые работы<br />под вашу задачу.</h2></div>
         </div>
         <div className="stevedoring-operations__grid">
@@ -58,6 +72,22 @@ export default async function StevedoringPage() {
             </article>
           ))}
         </div>
+      </section>
+
+      <section className="work-gallery section" id="work-gallery">
+        <div className="section-heading section-heading--split">
+          <div><p className="eyebrow"><span className="eyebrow__dot" />РЕАЛЬНЫЕ РАБОТЫ</p><h2>Наши работы.<br />На фотографиях.</h2></div>
+          <p>Подъём техники, обработка крупногабаритных грузов и подготовка к выполнению операций.</p>
+        </div>
+        <div className="work-gallery__grid">
+          {workPhotos.slice(0, 4).map((photo, index) => <WorkPhoto key={photo.src} photo={photo} index={index} />)}
+        </div>
+        <details className="work-gallery__more">
+          <summary>Смотреть все фотографии <span aria-hidden="true">↗</span></summary>
+          <div className="work-gallery__grid work-gallery__grid--more">
+            {workPhotos.slice(4).map((photo, index) => <WorkPhoto key={photo.src} photo={photo} index={index + 4} />)}
+          </div>
+        </details>
       </section>
 
       <section className="stevedoring-assets">

@@ -78,12 +78,13 @@ export async function HomePage() {
           </Link>
         </div>
         <div className="stevedoring-teaser">
-          <div>
+          <div className="stevedoring-teaser__copy">
             <p className="eyebrow eyebrow--light"><span className="eyebrow__dot" />04 / ГРУЗОВЫЕ РАБОТЫ</p>
             <h3>Стивидорные и погрузочно-разгрузочные работы.</h3>
             <p>Комплексная грузовая обработка в различных регионах России.</p>
+            <Link className="inline-link inline-link--light" href="/stevedoring">Подробнее <span aria-hidden="true">→</span></Link>
           </div>
-          <Link className="inline-link inline-link--light" href="/stevedoring">Подробнее <span aria-hidden="true">→</span></Link>
+          <div className="stevedoring-teaser__photo"><Image src="/images/stevedoring/worksite-cranes.webp" alt="Грузоподъёмная техника во время работы" fill sizes="(max-width: 640px) 100vw, 35vw" /></div>
         </div>
       </section>
 
