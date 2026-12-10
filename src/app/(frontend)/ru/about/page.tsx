@@ -13,7 +13,7 @@ export const metadata = createPageMetadata({
 export default async function AboutPage() {
   const page = await getPage('about')
   const updatedPage = page.heroTitle === 'Три направления логистики.'
-    ? { ...page, heroTitle: 'Терминалы, перевозки и портовые работы.', intro: 'Складской и контейнерный терминалы, автомобильные грузоперевозки на собственных седельных тягачах и стивидорные работы.' }
+    ? { ...page, heroTitle: 'Терминалы, перевозки и грузовые работы.', intro: 'Складской и контейнерный терминалы, автомобильные грузоперевозки на собственных седельных тягачах и стивидорные работы.' }
     : page
   return (
     <main className="site-page inner-page">

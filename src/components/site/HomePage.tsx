@@ -79,9 +79,9 @@ export async function HomePage() {
         </div>
         <div className="stevedoring-teaser">
           <div>
-            <p className="eyebrow eyebrow--light"><span className="eyebrow__dot" />04 / ПОРТОВЫЕ РАБОТЫ</p>
-            <h3>Стивидорные работы в разных регионах России.</h3>
-            <p>Погрузка, выгрузка и перевалка грузов с согласованием состава работ под конкретную задачу.</p>
+            <p className="eyebrow eyebrow--light"><span className="eyebrow__dot" />04 / ГРУЗОВЫЕ РАБОТЫ</p>
+            <h3>Стивидорные и погрузочно-разгрузочные работы.</h3>
+            <p>Комплексная грузовая обработка в различных регионах России.</p>
           </div>
           <Link className="inline-link inline-link--light" href="/stevedoring">Подробнее <span aria-hidden="true">→</span></Link>
         </div>

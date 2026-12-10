@@ -51,7 +51,7 @@ export const Leads: CollectionConfig = {
     { name: 'operation', label: 'Требуемая операция', type: 'text' },
     { name: 'origin', label: 'Откуда', type: 'text' },
     { name: 'destination', label: 'Куда', type: 'text' },
-    { name: 'portLocation', label: 'Порт или регион работ', type: 'text' },
+    { name: 'portLocation', label: 'Регион или площадка работ', type: 'text' },
     { name: 'stevedoringOperation', label: 'Стивидорные работы', type: 'text' },
     { name: 'dimensions', label: 'Габариты', type: 'text' },
     { name: 'cargoDimensions', label: 'Вес / объём / габариты', type: 'text' },

@@ -5,16 +5,16 @@ import { createPageMetadata } from '@/lib/seo'
 
 export const dynamic = 'force-dynamic'
 export const metadata = createPageMetadata({
-  title: 'Стивидорные работы',
-  description: 'ООО «ГЕРА» организует и проводит погрузку, выгрузку и перевалку грузов в портах разных регионов России.',
+  title: 'Стивидорные и погрузочно-разгрузочные работы',
+  description: 'ООО «ГЕРА» организует погрузку, выгрузку и перевалку грузов на складских и других грузовых площадках в различных регионах России.',
   path: '/stevedoring',
 })
 
 const operations = [
-  { number: '01', title: 'Погрузка и выгрузка', description: 'Организуем погрузочно-разгрузочные работы с учётом параметров груза и площадки.' },
-  { number: '02', title: 'Перевалка грузов', description: 'Контролируем согласованные сроки и объёмы грузовой обработки.' },
-  { number: '03', title: 'Работа с транспортом', description: 'Координируем автомобильный и железнодорожный транспорт в ходе грузовой обработки.' },
-  { number: '04', title: 'Контроль выполнения', description: 'Следим за качеством работ, безопасностью и сохранностью груза.' },
+  { number: '01', title: 'Погрузка и выгрузка', description: 'Организация погрузочно-разгрузочных работ.' },
+  { number: '02', title: 'Перевалка грузов', description: 'Контроль сроков и объемов перевалки.' },
+  { number: '03', title: 'Работа с транспортом', description: 'Координация автомобильного и железнодорожного транспорта.' },
+  { number: '04', title: 'Контроль выполнения', description: 'Контроль качества, безопасности и сохранности груза.' },
 ]
 
 export default async function StevedoringPage() {
@@ -47,8 +47,7 @@ export default async function StevedoringPage() {
 
       <section className="stevedoring-operations section">
         <div className="section-heading section-heading--split">
-          <div><p className="eyebrow"><span className="eyebrow__dot" />ЧТО БЕРЁМ В РАБОТУ</p><h2>Портовые операции.<br />Понятный порядок.</h2></div>
-          <p>Состав работ зависит от груза и условий конкретной площадки. Детали согласовываем перед началом выполнения.</p>
+          <div><p className="eyebrow"><span className="eyebrow__dot" />НАШИ УСЛУГИ</p><h2>Грузовые работы<br />под вашу задачу.</h2></div>
         </div>
         <div className="stevedoring-operations__grid">
           {operations.map((operation) => (
@@ -64,8 +63,8 @@ export default async function StevedoringPage() {
       <section className="stevedoring-assets">
         <div className="stevedoring-assets__intro">
           <p className="eyebrow"><span className="eyebrow__dot" />ВОЗМОЖНОСТИ КОМПАНИИ</p>
-          <h2>Собственные складские мощности и автопарк.</h2>
-          <p>Если после портовой обработки грузу нужны хранение или автомобильная перевозка, обсудим эти услуги вместе с основной задачей.</p>
+          <h2>Собственные склады и автопарк.</h2>
+          <p>Собственные склады, автопарк и профессиональный опыт позволяют эффективно решать логистические задачи различной сложности.</p>
         </div>
         <div className="stevedoring-assets__links">
           <Link href="/terminals/warehouse"><span>01 / ХРАНЕНИЕ</span><strong>Складской терминал</strong><span aria-hidden="true">↗</span></Link>
@@ -75,7 +74,7 @@ export default async function StevedoringPage() {
 
       <section className="stevedoring-next">
         <p className="eyebrow"><span className="eyebrow__dot" />СЛЕДУЮЩИЙ ШАГ</p>
-        <h2>Расскажите о грузе и месте проведения работ — подготовим предложение.</h2>
+        <h2>Расскажите о вашей задаче — подготовим оптимальное предложение и обеспечим надежную организацию грузовых работ.</h2>
         <a className="inline-link" href="#request">Перейти к заявке <span aria-hidden="true">→</span></a>
       </section>
       <LeadForm defaultServices={['stevedoring']} sourcePage="/stevedoring" />

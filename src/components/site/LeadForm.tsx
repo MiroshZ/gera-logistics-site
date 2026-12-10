@@ -113,7 +113,7 @@ export function LeadForm({ defaultServices = [], sourcePage = '/contacts' }: { d
                     <label className="field"><span>Куда</span><input name="destination" maxLength={160} placeholder="Город или адрес" /></label>
                   </> : null}
                   {services.includes('stevedoring') ? <>
-                    <label className="field"><span>Порт или регион работ</span><input name="portLocation" maxLength={160} placeholder="Если известен" /></label>
+                    <label className="field"><span>Регион или площадка работ</span><input name="portLocation" maxLength={160} placeholder="Если известны" /></label>
                     <label className="field"><span>Какие работы нужны</span><input name="stevedoringOperation" maxLength={160} placeholder="Погрузка, выгрузка, перевалка…" /></label>
                   </> : null}
                   <label className="field"><span>Тип груза</span><input name="cargoType" maxLength={160} placeholder="Если известен" /></label>

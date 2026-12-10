@@ -139,7 +139,7 @@ export async function POST(request: NextRequest) {
     ['Операция на складе', text(body.warehouseOperation)], ['Срок хранения', text(body.storagePeriod, 100)],
     ['Операция с контейнером', text(body.containerOperation)], ['Тип контейнера', text(body.containerType, 100)],
     ['Количество контейнеров', text(body.containerQuantity, 30)], ['Маршрут', [text(body.origin, 160), text(body.destination, 160)].filter(Boolean).join(' → ')],
-    ['Порт или регион работ', text(body.portLocation, 160)], ['Стивидорные работы', text(body.stevedoringOperation, 160)],
+    ['Регион или площадка работ', text(body.portLocation, 160)], ['Стивидорные работы', text(body.stevedoringOperation, 160)],
     ['Тип груза', text(body.cargoType, 160)], ['Вес / объём / габариты', text(body.cargoDimensions, 120)],
     ['Температурные условия', text(body.temperature, 100)], ['Желаемая дата', text(body.desiredDate, 80)],
     ['Комментарий', description], ['Страница', text(body.sourcePage, 180)],

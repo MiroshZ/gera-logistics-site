@@ -37,7 +37,7 @@ export async function POST(request: NextRequest, context: { params: Promise<{ id
     ['Номер заявки', lead.id], ['Создана', lead.createdAt], ['Направления', services], ['Имя', lead.name],
     ['Компания', lead.company], ['Телефон', lead.phone], ['Email', lead.email], ['Операция на складе', leadData.warehouseOperation],
     ['Срок хранения', lead.storagePeriod], ['Операция с контейнером', leadData.containerOperation], ['Тип контейнера', lead.containerType],
-    ['Количество контейнеров', leadData.containerQuantity], ['Откуда', lead.origin], ['Куда', lead.destination], ['Порт или регион работ', leadData.portLocation], ['Стивидорные работы', leadData.stevedoringOperation], ['Тип груза', lead.cargoType],
+    ['Количество контейнеров', leadData.containerQuantity], ['Откуда', lead.origin], ['Куда', lead.destination], ['Регион или площадка работ', leadData.portLocation], ['Стивидорные работы', leadData.stevedoringOperation], ['Тип груза', lead.cargoType],
     ['Вес / объём / габариты', leadData.cargoDimensions], ['Температурные условия', lead.temperature], ['Желаемая дата', lead.desiredDate],
     ['Комментарий', lead.description], ['Страница', lead.sourcePage],
   ]
