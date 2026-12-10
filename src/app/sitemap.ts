@@ -11,6 +11,7 @@ const publicPages = [
   '/terminals/warehouse',
   '/terminals/container',
   '/transport',
+  '/stevedoring',
   '/privacy',
   '/consent',
   '/terms',

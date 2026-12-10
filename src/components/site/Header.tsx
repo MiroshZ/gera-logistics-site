@@ -6,6 +6,7 @@ const links = [
   { href: '/terminals', label: 'Терминалы' },
   { href: '/services', label: 'Складские услуги' },
   { href: '/transport', label: 'Автоперевозки' },
+  { href: '/stevedoring', label: 'Стивидорные работы' },
   { href: '/fleet', label: 'Автопарк' },
   { href: '/about', label: 'О компании' },
   { href: '/contacts', label: 'Контакты' },

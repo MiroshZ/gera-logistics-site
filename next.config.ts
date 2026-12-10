@@ -27,6 +27,7 @@ const nextConfig: NextConfig = {
         { source: '/terminals', destination: '/ru/terminals' },
         { source: '/terminals/:path*', destination: '/ru/terminals/:path*' },
         { source: '/transport', destination: '/ru/transport' },
+        { source: '/stevedoring', destination: '/ru/stevedoring' },
         { source: '/email-test', destination: '/ru/admin/email-test' },
       ],
     }

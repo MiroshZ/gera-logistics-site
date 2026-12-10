@@ -219,6 +219,7 @@ export interface Page {
     | 'container'
     | 'warehouse-services'
     | 'transport'
+    | 'stevedoring'
     | 'fleet'
     | 'about'
     | 'contacts';
@@ -403,7 +404,7 @@ export interface Lead {
   company?: string | null;
   phone?: string | null;
   email?: string | null;
-  services: ('warehouse' | 'container' | 'transport')[];
+  services: ('warehouse' | 'container' | 'transport' | 'stevedoring')[];
   cargoType?: string | null;
   quantity?: string | null;
   weight?: string | null;
@@ -418,6 +419,8 @@ export interface Lead {
   operation?: string | null;
   origin?: string | null;
   destination?: string | null;
+  portLocation?: string | null;
+  stevedoringOperation?: string | null;
   dimensions?: string | null;
   cargoDimensions?: string | null;
   desiredDate?: string | null;
@@ -806,6 +809,8 @@ export interface LeadsSelect<T extends boolean = true> {
   operation?: T;
   origin?: T;
   destination?: T;
+  portLocation?: T;
+  stevedoringOperation?: T;
   dimensions?: T;
   cargoDimensions?: T;
   desiredDate?: T;

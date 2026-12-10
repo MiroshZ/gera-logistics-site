@@ -33,6 +33,7 @@ export async function HomePage() {
             <div><span>01</span><p>Складской<br />терминал</p></div>
             <div><span>02</span><p>Контейнерный<br />терминал</p></div>
             <div><span>03</span><p>Автомобильные<br />перевозки</p></div>
+            <div><span>04</span><p>Стивидорные<br />работы</p></div>
           </div>
         </div>
         <div className="home-hero__visual">
@@ -44,7 +45,7 @@ export async function HomePage() {
 
       <section className="section section--services" id="directions">
         <div className="section-heading section-heading--split">
-          <div><p className="eyebrow"><span className="eyebrow__dot" />ЧЕМ МОЖЕМ ПОМОЧЬ</p><h2>Три направления.<br />Отдельные возможности.</h2></div>
+          <div><p className="eyebrow"><span className="eyebrow__dot" />ЧЕМ МОЖЕМ ПОМОЧЬ</p><h2>Грузовые направления.<br />Отдельные возможности.</h2></div>
           <p>Сведения и фотографии каждого объекта относятся только к нему. Актуальные параметры уточняются и публикуются после проверки.</p>
         </div>
         <div className="direction-grid">
@@ -76,13 +77,21 @@ export async function HomePage() {
             </div>
           </Link>
         </div>
+        <div className="stevedoring-teaser">
+          <div>
+            <p className="eyebrow eyebrow--light"><span className="eyebrow__dot" />04 / ПОРТОВЫЕ РАБОТЫ</p>
+            <h3>Стивидорные работы в разных регионах России.</h3>
+            <p>Погрузка, выгрузка и перевалка грузов с согласованием состава работ под конкретную задачу.</p>
+          </div>
+          <Link className="inline-link inline-link--light" href="/stevedoring">Подробнее <span aria-hidden="true">→</span></Link>
+        </div>
       </section>
 
       <section className="process-section">
         <div className="process-section__title"><p className="eyebrow eyebrow--light"><span className="eyebrow__dot" />ПОНЯТНЫЙ ПОРЯДОК РАБОТЫ</p><h2>Сначала задача.<br />Затем решение.</h2><p>Запрос не обязывает к заказу. Стоимость и сроки называются после уточнения условий.</p></div>
         <div className="process-steps">
           <article><span className="process-step__number">01</span><h3>Опишите груз</h3><p>Укажите направление и известные параметры. Можно запросить несколько услуг вместе.</p></article>
-          <article><span className="process-step__number">02</span><h3>Уточним детали</h3><p>Менеджер проверит, подходит ли задача терминалу или перевозке.</p></article>
+          <article><span className="process-step__number">02</span><h3>Уточним детали</h3><p>Менеджер проверит возможности по выбранным направлениям.</p></article>
           <article><span className="process-step__number">03</span><h3>Подготовим предложение</h3><p>Вы получите условия после согласования параметров и доступности услуги.</p></article>
         </div>
       </section>

@@ -30,6 +30,7 @@ export const Pages: CollectionConfig = {
         { label: 'Контейнерный терминал', value: 'container' },
         { label: 'Складские услуги', value: 'warehouse-services' },
         { label: 'Автоперевозки', value: 'transport' },
+        { label: 'Стивидорные работы', value: 'stevedoring' },
         { label: 'Автопарк', value: 'fleet' },
         { label: 'О компании', value: 'about' },
         { label: 'Контакты', value: 'contacts' },

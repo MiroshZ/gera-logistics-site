@@ -6,6 +6,7 @@ const choices = [
   { value: 'warehouse', label: 'Складской терминал' },
   { value: 'container', label: 'Контейнерный терминал' },
   { value: 'transport', label: 'Автоперевозка' },
+  { value: 'stevedoring', label: 'Стивидорные работы' },
 ] as const
 
 type Service = (typeof choices)[number]['value']
@@ -111,6 +112,10 @@ export function LeadForm({ defaultServices = [], sourcePage = '/contacts' }: { d
                     <label className="field"><span>Откуда</span><input name="origin" maxLength={160} placeholder="Город или адрес" /></label>
                     <label className="field"><span>Куда</span><input name="destination" maxLength={160} placeholder="Город или адрес" /></label>
                   </> : null}
+                  {services.includes('stevedoring') ? <>
+                    <label className="field"><span>Порт или регион работ</span><input name="portLocation" maxLength={160} placeholder="Если известен" /></label>
+                    <label className="field"><span>Какие работы нужны</span><input name="stevedoringOperation" maxLength={160} placeholder="Погрузка, выгрузка, перевалка…" /></label>
+                  </> : null}
                   <label className="field"><span>Тип груза</span><input name="cargoType" maxLength={160} placeholder="Если известен" /></label>
                   <label className="field"><span>Вес / объём / габариты</span><input name="cargoDimensions" maxLength={120} placeholder="Добавьте единицы измерения" /></label>
                   <label className="field"><span>Желаемая дата</span><input name="desiredDate" maxLength={80} placeholder="Дата или период" /></label>
@@ -118,7 +123,7 @@ export function LeadForm({ defaultServices = [], sourcePage = '/contacts' }: { d
                 </div>
               </details>
             ) : null}
-            <label className="field field--wide"><span>Коротко опишите задачу <b>*</b></span><textarea name="description" required minLength={8} maxLength={3000} rows={4} placeholder="Что нужно перевезти, принять, обработать или хранить?" /></label>
+            <label className="field field--wide"><span>Коротко опишите задачу <b>*</b></span><textarea name="description" required minLength={8} maxLength={3000} rows={4} placeholder="Что нужно сделать с грузом?" /></label>
             <label className="honeypot" aria-hidden="true">Не заполняйте это поле<input name="website" tabIndex={-1} autoComplete="off" /></label>
             <label className="consent"><input name="consentAccepted" type="checkbox" value="true" required /><span>Даю ООО «ГЕРА» согласие на обработку моих персональных данных для ответа на заявку. <a href="/consent" target="_blank" rel="noopener noreferrer">Прочитать текст согласия ↗</a></span></label>
             <p className="form-privacy-link">Как обрабатываются данные: <a href="/privacy" target="_blank" rel="noopener noreferrer">Политика обработки персональных данных ↗</a></p>

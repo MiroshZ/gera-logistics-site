@@ -7,7 +7,7 @@ import { CONSENT_VERSION } from '@/lib/legal'
 
 export const runtime = 'nodejs'
 
-const allowedServices = ['warehouse', 'container', 'transport'] as const
+const allowedServices = ['warehouse', 'container', 'transport', 'stevedoring'] as const
 type LeadService = (typeof allowedServices)[number]
 const allowedServiceSet: ReadonlySet<string> = new Set(allowedServices)
 const attemptsByClient = new Map<string, { times: number[]; cleanup: ReturnType<typeof setTimeout> }>()
@@ -99,6 +99,8 @@ export async function POST(request: NextRequest) {
       containerQuantity: text(body.containerQuantity, 30),
       origin: text(body.origin, 160),
       destination: text(body.destination, 160),
+      portLocation: text(body.portLocation, 160),
+      stevedoringOperation: text(body.stevedoringOperation, 160),
       cargoType: text(body.cargoType, 160),
       cargoDimensions: text(body.cargoDimensions, 120),
       temperature: text(body.temperature, 100),
@@ -130,13 +132,14 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: true, id: lead.id, reference: String(lead.id), notificationStatus: 'not-configured' }, { status: 201 })
   }
 
-  const serviceNames: Record<string, string> = { warehouse: 'Складской терминал', container: 'Контейнерный терминал', transport: 'Автоперевозки' }
+  const serviceNames: Record<string, string> = { warehouse: 'Складской терминал', container: 'Контейнерный терминал', transport: 'Автоперевозки', stevedoring: 'Стивидорные работы' }
   const details = [
     ['Имя', name], ['Компания', company], ['Телефон', phone], ['Email', email],
     ['Направления', services.map((service) => serviceNames[service]).join(', ')],
     ['Операция на складе', text(body.warehouseOperation)], ['Срок хранения', text(body.storagePeriod, 100)],
     ['Операция с контейнером', text(body.containerOperation)], ['Тип контейнера', text(body.containerType, 100)],
     ['Количество контейнеров', text(body.containerQuantity, 30)], ['Маршрут', [text(body.origin, 160), text(body.destination, 160)].filter(Boolean).join(' → ')],
+    ['Порт или регион работ', text(body.portLocation, 160)], ['Стивидорные работы', text(body.stevedoringOperation, 160)],
     ['Тип груза', text(body.cargoType, 160)], ['Вес / объём / габариты', text(body.cargoDimensions, 120)],
     ['Температурные условия', text(body.temperature, 100)], ['Желаемая дата', text(body.desiredDate, 80)],
     ['Комментарий', description], ['Страница', text(body.sourcePage, 180)],

@@ -18,13 +18,14 @@ export function Footer({ settings }: { settings: SiteSettingsRecord }) {
           <Link className="brand brand--light" href="/" aria-label="GERA — на главную">
             <Brand />
           </Link>
-          <p>{settings.footerNote || 'Складской терминал, контейнерный терминал и автоперевозки.'}</p>
+          <p>{settings.footerNote || 'Терминалы, автоперевозки и стивидорные работы.'}</p>
         </div>
         <div className="footer-links">
           <span className="footer-label">Направления</span>
           <Link href="/terminals/warehouse">Складской терминал</Link>
           <Link href="/terminals/container">Контейнерный терминал</Link>
           <Link href="/transport">Автоперевозки</Link>
+          <Link href="/stevedoring">Стивидорные работы</Link>
         </div>
         <div className="footer-links">
           <span className="footer-label">Компания</span>

@@ -7,7 +7,7 @@ const googleVerification = process.env.GOOGLE_SITE_VERIFICATION?.trim()
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
-  description: 'Складской терминал, отдельный контейнерный терминал и автомобильные грузоперевозки ООО «ГЕРА».',
+  description: 'Складской и контейнерный терминалы, автомобильные грузоперевозки и стивидорные работы ООО «ГЕРА».',
   title: {
     default: 'Терминалы и автоперевозки для бизнеса',
     template: '%s | ГЕРА',

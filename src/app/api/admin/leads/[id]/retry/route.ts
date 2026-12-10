@@ -31,13 +31,13 @@ export async function POST(request: NextRequest, context: { params: Promise<{ id
 
   await payload.update({ collection: 'leads', id, overrideAccess: true, data: { notificationStatus: 'sending' } })
   const leadData = lead as unknown as Record<string, unknown>
-  const serviceNames: Record<string, string> = { warehouse: 'Складской терминал', container: 'Контейнерный терминал', transport: 'Автоперевозки' }
+  const serviceNames: Record<string, string> = { warehouse: 'Складской терминал', container: 'Контейнерный терминал', transport: 'Автоперевозки', stevedoring: 'Стивидорные работы' }
   const services = Array.isArray(lead.services) ? lead.services.map((item) => serviceNames[String(item)] || String(item)).join(', ') : ''
   const rows: [string, unknown][] = [
     ['Номер заявки', lead.id], ['Создана', lead.createdAt], ['Направления', services], ['Имя', lead.name],
     ['Компания', lead.company], ['Телефон', lead.phone], ['Email', lead.email], ['Операция на складе', leadData.warehouseOperation],
     ['Срок хранения', lead.storagePeriod], ['Операция с контейнером', leadData.containerOperation], ['Тип контейнера', lead.containerType],
-    ['Количество контейнеров', leadData.containerQuantity], ['Откуда', lead.origin], ['Куда', lead.destination], ['Тип груза', lead.cargoType],
+    ['Количество контейнеров', leadData.containerQuantity], ['Откуда', lead.origin], ['Куда', lead.destination], ['Порт или регион работ', leadData.portLocation], ['Стивидорные работы', leadData.stevedoringOperation], ['Тип груза', lead.cargoType],
     ['Вес / объём / габариты', leadData.cargoDimensions], ['Температурные условия', lead.temperature], ['Желаемая дата', lead.desiredDate],
     ['Комментарий', lead.description], ['Страница', lead.sourcePage],
   ]
