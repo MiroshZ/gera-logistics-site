@@ -52,7 +52,7 @@ function optimizedPhoto(src: string) {
 function WorkPhoto({ photo, index }: { photo: (typeof workPhotos)[number]; index: number }) {
   return (
     <figure className={`work-gallery__item ${photo.className}`}>
-      <a href={photo.src} target="_blank" rel="noopener noreferrer" aria-label={`Открыть фотографию: ${photo.caption}`}>
+      <a href={optimizedPhoto(photo.src).src} target="_blank" rel="noopener noreferrer" aria-label={`Открыть фотографию: ${photo.caption}`}>
         <img {...optimizedPhoto(photo.src)} alt={photo.alt} sizes="(max-width: 640px) 100vw, (max-width: 880px) 50vw, 45vw" loading="eager" fetchPriority="low" decoding="async" />
       </a>
       <figcaption><span>{photo.caption}</span><span>{String(index + 1).padStart(2, '0')} / {String(workPhotos.length).padStart(2, '0')}</span></figcaption>
