@@ -1,8 +1,10 @@
 import Link from 'next/link'
-import Image from 'next/image'
 import { LeadForm } from '@/components/site/LeadForm'
 import { getPage } from '@/lib/content'
 import { createPageMetadata } from '@/lib/seo'
+
+// Images are pre-sized at build time so visitors do not wait for server-side resizing.
+/* eslint-disable @next/next/no-img-element */
 
 export const dynamic = 'force-dynamic'
 export const metadata = createPageMetadata({
@@ -28,11 +30,30 @@ const workPhotos = [
   { src: '/images/stevedoring/lift-yellow-machine-refined.webp', alt: 'Подъём крупногабаритной техники', caption: 'Подъём крупногабаритной техники', className: '' },
 ]
 
+const photoWidths: Record<string, number[]> = {
+  'worksite-cranes': [480, 960, 1024],
+  'lift-tracked-machine': [480, 719],
+  'pipe-cargo': [480, 960, 1280],
+  'crew-rigging': [480, 960, 1600],
+  'lift-teal-machine': [480, 960, 1032],
+  'cargo-hold-equipment': [480, 960, 1600],
+  'lift-yellow-machine-refined': [480, 960, 1600],
+}
+
+function optimizedPhoto(src: string) {
+  const name = src.split('/').pop()!.replace(/\.webp$/, '')
+  const widths = photoWidths[name]
+  return {
+    src: `/images/stevedoring/optimized/${name}-${widths[widths.length - 1]}.webp`,
+    srcSet: widths.map((width) => `/images/stevedoring/optimized/${name}-${width}.webp ${width}w`).join(', '),
+  }
+}
+
 function WorkPhoto({ photo, index }: { photo: (typeof workPhotos)[number]; index: number }) {
   return (
     <figure className={`work-gallery__item ${photo.className}`}>
       <a href={photo.src} target="_blank" rel="noopener noreferrer" aria-label={`Открыть фотографию: ${photo.caption}`}>
-        <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 640px) 100vw, (max-width: 880px) 50vw, 45vw" />
+        <img {...optimizedPhoto(photo.src)} alt={photo.alt} sizes="(max-width: 640px) 100vw, (max-width: 880px) 50vw, 45vw" loading="eager" fetchPriority="low" decoding="async" />
       </a>
       <figcaption><span>{photo.caption}</span><span>{String(index + 1).padStart(2, '0')} / {String(workPhotos.length).padStart(2, '0')}</span></figcaption>
     </figure>
@@ -53,7 +74,7 @@ export default async function StevedoringPage() {
           <span className="stevedoring-hero__index">04 / НАПРАВЛЕНИЕ</span>
         </div>
         <div className="stevedoring-hero__visual">
-          <Image src="/images/stevedoring/lift-yellow-machine-refined.webp" alt="Подъём крупногабаритной техники во время грузовых работ" fill priority quality={90} sizes="(max-width: 880px) 100vw, 53vw" />
+          <img {...optimizedPhoto('/images/stevedoring/lift-yellow-machine-refined.webp')} alt="Подъём крупногабаритной техники во время грузовых работ" sizes="(max-width: 880px) 100vw, 53vw" loading="eager" fetchPriority="high" decoding="async" />
           <span className="stevedoring-hero__visual-label">ФОТО / РЕАЛЬНЫЕ РАБОТЫ</span>
           <span className="stevedoring-hero__visual-footer">ООО «ГЕРА» / ГРУЗОВАЯ ОБРАБОТКА</span>
         </div>

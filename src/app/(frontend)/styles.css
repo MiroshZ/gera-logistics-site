@@ -583,7 +583,7 @@ img { max-width: 100%; }
 .stevedoring-hero__lead { max-width: 545px; margin: 23px 0 29px; color: #d3d3d3; font-size: clamp(15px, 1.2vw, 18px); line-height: 1.65; }
 .stevedoring-hero__index { margin-top: 36px; color: #a7a7a7; font-size: 9px; font-weight: 800; letter-spacing: .18em; }
 .stevedoring-hero__visual { position: relative; min-height: 500px; overflow: hidden; background: #222; }
-.stevedoring-hero__visual img { object-fit: cover; object-position: center 53%; }
+.stevedoring-hero__visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 53%; }
 .stevedoring-hero__visual::after { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.54), transparent 34%), linear-gradient(180deg, rgba(0,0,0,.3), transparent 26%); content: ''; pointer-events: none; }
 .stevedoring-hero__visual-label, .stevedoring-hero__visual-footer { position: absolute; z-index: 1; left: 32px; color: #fff; font-size: 9px; font-weight: 800; letter-spacing: .16em; }
 .stevedoring-hero__visual-label { top: 31px; }
@@ -598,7 +598,7 @@ img { max-width: 100%; }
 .work-gallery__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .85fr); gap: 18px; }
 .work-gallery__item { min-width: 0; margin: 0; }
 .work-gallery__item a { position: relative; display: block; height: clamp(250px, 31vw, 450px); overflow: hidden; background: #e8e8e8; }
-.work-gallery__item img { object-fit: cover; transition: transform .45s ease; }
+.work-gallery__item img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
 .work-gallery__item a:hover img { transform: scale(1.025); }
 .work-gallery__item--portrait img { object-position: center 40%; }
 .work-gallery__item figcaption { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0 18px; color: var(--ink-muted); font-size: 10px; font-weight: 700; }
